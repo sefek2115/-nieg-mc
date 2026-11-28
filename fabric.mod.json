@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "snieg",
+  "version": "1.0.0",
+  "name": "Przyjemny Śnieg",
+  "description": "Śnieg pada co jakiś czas w każdym biomie z opadami, leży na ziemi i topnieje po ustaniu opadów. Bez block entity, bez własnych encji, tylko losowe ticki jak w vanilli.",
+  "authors": ["Seweryn Kożuch"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["pl.snieg.Snieg"]
+  },
+  "mixins": ["snieg.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

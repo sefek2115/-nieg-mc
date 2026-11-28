@@ -12,6 +12,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Uporządkuj strukturę plików
+        run: |
+          mkdir -p src/main/java/pl/snieg/mixin
+          mkdir -p src/main/resources/assets/snieg/blockstates
+          mkdir -p src/main/resources/assets/snieg/lang
+          mkdir -p src/main/resources/data/minecraft/tags/block
+          mkdir -p src/main/resources/data/snieg/loot_table/blocks
+
+          [ -f Snieg.java ] && mv Snieg.java src/main/java/pl/snieg/
+          [ -f SoftSnowBlock.java ] && mv SoftSnowBlock.java src/main/java/pl/snieg/
+          [ -f SnowConfig.java ] && mv SnowConfig.java src/main/java/pl/snieg/
+          [ -f SnowManager.java ] && mv SnowManager.java src/main/java/pl/snieg/
+          [ -f BiomeMixin.java ] && mv BiomeMixin.java src/main/java/pl/snieg/mixin/
+
+          [ -f fabric.mod.json ] && mv fabric.mod.json src/main/resources/
+          [ -f snieg.mixins.json ] && mv snieg.mixins.json src/main/resources/
+          [ -f soft_snow.json ] && cp soft_snow.json src/main/resources/assets/snieg/blockstates/ && mv soft_snow.json src/main/resources/data/snieg/loot_table/blocks/
+          [ -f en_us.json ] && mv en_us.json src/main/resources/assets/snieg/lang/
+          [ -f pl_pl.json ] && mv pl_pl.json src/main/resources/assets/snieg/lang/
+          [ -f snow.json ] && mv snow.json src/main/resources/data/minecraft/tags/block/
+
+          sed -i 's/"JAVA_21"/"JAVA_25"/g' src/main/resources/snieg.mixins.json
+
       - name: Java 25
         uses: actions/setup-java@v4
         with:
